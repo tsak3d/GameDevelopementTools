@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Idea Builder — Game Development</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4" />
+            <path d="M6 12h4M8 10v4" />
+            <circle cx="15.5" cy="11" r="0.8" fill="currentColor" />
+            <circle cx="17.5" cy="13" r="0.8" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Game Development</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="tools.html">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Game Development</a>
+      <span aria-hidden="true">/</span>
+      <a href="tools.html">Tools</a>
+      <span aria-hidden="true">/</span>
+      <span>Game Idea Builder</span>
+    </nav>
+
+    <div class="page-header">
+      <h1 class="page-title">Game Idea Builder</h1>
+      <p class="page-lead">
+        Tick your choices across the 13 categories below. Lines marked <strong>Multiple choices</strong> let you combine more than one option; lines marked <strong>Single choice</strong> pick one option.
+      </p>
+    </div>
+
+    <div class="builder-toolbar">
+      <div class="builder-progress" id="progressText">
+        <strong>0</strong> of <strong>13</strong> lines selected
+      </div>
+      <div class="builder-toolbar-actions">
+        <button type="button" class="btn btn-ghost" id="randomizeBtn">Randomize</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">Reset All</button>
+      </div>
+    </div>
+
+    <form id="builderForm" novalidate>
+      <div class="builder-rows" id="builderRows"></div>
+
+      <section class="generate-section" aria-live="polite">
+        <div class="generate-bar">
+          <button type="submit" class="btn btn-primary btn-generate" id="generateBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+            </svg>
+            <span>Generate Game Description</span>
+          </button>
+        </div>
+
+        <div class="output-card" id="outputCard">
+          <div class="output-header">
+            <span class="output-label">Generated Game Description</span>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+              <button type="button" class="btn btn-ghost" id="copyBtn">Copy</button>
+            </div>
+          </div>
+          <p class="output-text" id="outputText"></p>
+          <p class="output-hint" id="outputHint"></p>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    Game Development &mdash; Collaborative Planning Workspace
+  </footer>
+
+  <script src="builder.js"></script>
+</body>
+</html>
