@@ -72,8 +72,7 @@ const LINES = [
       { value: "puzzle", label: "puzzle" },
       { value: "adventure", label: "adventure" },
       { value: "action adventure", label: "action adventure" },
-      { value: "3rd person", label: "3rd person" },
-      { value: "FPS", label: "FPS" },
+      { value: "shooter", label: "shooter" },
       { value: "fighting", label: "fighting" },
       { value: "sports", label: "sports" },
       { value: "cozy", label: "cozy" },
@@ -91,6 +90,7 @@ const LINES = [
       { value: "present", label: "present" },
       { value: "future", label: "future" },
       { value: "alternate history", label: "alternate history" },
+      { value: "timeless", label: "timeless" },
     ],
   },
   {
@@ -101,7 +101,7 @@ const LINES = [
     choices: [
       { value: "reflexes", label: "reflexes" },
       { value: "button mashing skills", label: "button mashing skills" },
-      { value: "to follow the beat", label: "to follow the beat" },
+      { value: "follow the beat", label: "follow the beat" },
       { value: "strategy", label: "strategy" },
       { value: "puzzle solving skills", label: "puzzle solving skills" },
       { value: "no major skill (Casual)", label: "no major skill (Casual)" },
@@ -305,6 +305,7 @@ function withArticle(phrase) {
 function formatTimeframe(values) {
   const mapped = values.map((val) => {
     if (val === "alternate history") return "an alternate history";
+    if (val === "timeless") return "a timeless setting";
     return `the ${val}`;
   });
   return `taking place in ${joinList(mapped)}`;
@@ -313,6 +314,7 @@ function formatTimeframe(values) {
 function formatEngagement(values) {
   const mapped = values.map((val) => {
     if (val === "follow the story") return "to follow the story";
+    if (val === "follow the beat") return "to follow the beat";
     if (val === "no major skill (Casual)") return "no major skill (casual)";
     return val;
   });
@@ -356,7 +358,6 @@ function buildDescription(s) {
       const needsGameNoun = [
         "rally",
         "puzzle",
-        "3rd person",
         "fighting",
         "sports",
         "cozy",
