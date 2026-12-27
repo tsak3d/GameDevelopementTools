@@ -8,6 +8,7 @@ const LINES = [
       { value: "story", label: "story" },
       { value: "character", label: "character" },
       { value: "gameplay", label: "gameplay" },
+      { value: "worldbuilding", label: "worldbuilding" },
     ],
   },
   {
@@ -20,6 +21,7 @@ const LINES = [
       { value: "cute", label: "cute" },
       { value: "cel shaded", label: "cel shaded" },
       { value: "comic book hand drawn", label: "comic book hand drawn" },
+      { value: "pixel art", label: "pixel art" },
     ],
   },
   {
@@ -71,7 +73,7 @@ const LINES = [
       { value: "rally", label: "rally" },
       { value: "puzzle", label: "puzzle" },
       { value: "adventure", label: "adventure" },
-      { value: "action adventure", label: "action adventure" },
+      { value: "action", label: "action" },
       { value: "shooter", label: "shooter" },
       { value: "fighting", label: "fighting" },
       { value: "sports", label: "sports" },
@@ -356,6 +358,7 @@ function buildDescription(s) {
     } else {
       const cat = s.category[0];
       const needsGameNoun = [
+        "action",
         "rally",
         "puzzle",
         "fighting",
